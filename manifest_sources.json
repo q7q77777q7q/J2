@@ -1,0 +1,125 @@
+{
+ "generated": "2026-12-06",
+ "primary_source": {
+  "name": "vimeo/openapi (GitHub, branch master, api.yaml)",
+  "url": "https://raw.githubusercontent.com/vimeo/openapi/master/api.yaml",
+  "sha256": "ea882e0224a4032c9055f73dccfec2fe0795be5b98e251378ac1cec5325fbd32",
+  "role": "PRIMARY wire truth for api.vimeo.com v3.4",
+  "paths": 181,
+  "openapi": "3.0.2"
+ },
+ "mirror_source": {
+  "name": "APIs.guru vimeo.com 3.4 snapshot",
+  "url": "https://api.apis.guru/v2/specs/vimeo.com/3.4/openapi.json",
+  "sha256": "903a5ccd13df36451e3f3855c686cbc4f379b0a5767cbdb47421634af9a7fcc9",
+  "role": "independent mirror for cross-validation",
+  "paths": 179
+ },
+ "registry_sources": [
+  {
+   "name": "apis.io search (vimeo)",
+   "url": "https://apis.io/?search=vimeo",
+   "role": "API discovery registry search"
+  },
+  {
+   "name": "apis.io Vimeo OAuth scopes",
+   "url": "https://apis.io/scopes/vimeo/vimeo-scopes",
+   "note": "apis.io-derived registry lists only 6 of the 11 documented scopes (create/delete/edit/private/public/upload; flows authorizationCode+clientCredentials; generated 2026-07-11 from openapi/vimeo-openapi.yml) — drift vs official auth guide"
+  }
+ ],
+ "live_sources": [
+  {
+   "name": "Vimeo LIVE API reference (embedded per-group OpenAPI 3.4.9)",
+   "url": "https://developer.vimeo.com/api/reference",
+   "role": "PRIMARY for post-archive surface: 441 operations across 26 groups; 202 operations absent from the archived spec (AI, Live events, Lead Capture, App Webhooks CRUD, Teams, Analytics, Payments, Person Profiles, Files, Search, Subscription Plans); per-operation OAuth scopes; x-mill-path-aliases",
+   "group_pages": [
+    "https://developer.vimeo.com/api/reference/analytics",
+    "https://developer.vimeo.com/api/reference/api-apps",
+    "https://developer.vimeo.com/api/reference/api-information",
+    "https://developer.vimeo.com/api/reference/authentication-extras",
+    "https://developer.vimeo.com/api/reference/categories",
+    "https://developer.vimeo.com/api/reference/channels",
+    "https://developer.vimeo.com/api/reference/embed-presets",
+    "https://developer.vimeo.com/api/reference/files",
+    "https://developer.vimeo.com/api/reference/folders",
+    "https://developer.vimeo.com/api/reference/groups",
+    "https://developer.vimeo.com/api/reference/lead-capture-forms",
+    "https://developer.vimeo.com/api/reference/likes",
+    "https://developer.vimeo.com/api/reference/live",
+    "https://developer.vimeo.com/api/reference/on-demand",
+    "https://developer.vimeo.com/api/reference/payments",
+    "https://developer.vimeo.com/api/reference/person-profiles",
+    "https://developer.vimeo.com/api/reference/portfolios",
+    "https://developer.vimeo.com/api/reference/search",
+    "https://developer.vimeo.com/api/reference/showcases",
+    "https://developer.vimeo.com/api/reference/subscription-plans",
+    "https://developer.vimeo.com/api/reference/tags",
+    "https://developer.vimeo.com/api/reference/teams",
+    "https://developer.vimeo.com/api/reference/tutorial",
+    "https://developer.vimeo.com/api/reference/users",
+    "https://developer.vimeo.com/api/reference/videos",
+    "https://developer.vimeo.com/api/reference/watch-later-queue"
+   ]
+  },
+  {
+   "name": "Rate limiting guide (tiered limits + action-limit categories)",
+   "url": "https://developer.vimeo.com/guidelines/rate-limiting",
+   "role": "tier table Free 25/Starter 125/Standard 250/Advanced 750/Studio 1500/Enterprise 2500 per minute; internal action-limit categories"
+  }
+ ],
+ "documentation_sources": [
+  {
+   "name": "Working with Authentication",
+   "url": "https://developer.vimeo.com/api/authentication",
+   "role": "OAuth grant types, scopes table, token endpoints, error codes 2204/8001/8003"
+  },
+  {
+   "name": "Using Common Formats and Parameters",
+   "url": "https://developer.vimeo.com/api/common-formats",
+   "role": "Accept versioning, fields/filter/sort/page/per_page, X-HTTP-Method-Override, batch arrays"
+  },
+  {
+   "name": "Working with Rate Limits",
+   "url": "https://developer.vimeo.com/guidelines/rate-limiting",
+   "role": "X-RateLimit/X-ActionLimit headers, 429/9000, 10045-10053"
+  },
+  {
+   "name": "API Changelog (3.0-3.4.10)",
+   "url": "https://developer.vimeo.com/api/changelog",
+   "role": "version history, renames (review_link->review_page), removals (upload_quota.quota.hd/sd, Group representation)"
+  },
+  {
+   "name": "Deprecated APIs, libraries, and upload methods",
+   "url": "https://help.vimeo.com/hc/en-us/articles/12427942328209-Deprecated-APIs-libraries-and-upload-methods",
+   "role": "Simple API v2, Advanced API v2, RSS, PUT streaming upload, Creator Labs"
+  },
+  {
+   "name": "Working with Video Uploads (tus)",
+   "url": "https://developer.vimeo.com/api/upload/videos",
+   "role": "tus resumable upload wire protocol"
+  },
+  {
+   "name": "oEmbed: Embedding Videos",
+   "url": "https://developer.vimeo.com/api/oembed/videos",
+   "role": "oEmbed endpoint + arguments"
+  },
+  {
+   "name": "Error response representation",
+   "url": "https://developer.vimeo.com/api/reference/response/error",
+   "role": "Error schema fields"
+  },
+  {
+   "name": "oEmbed standard",
+   "url": "https://oembed.com/",
+   "role": "standard oEmbed response fields"
+  }
+ ],
+ "research_outputs": [
+  "research/wayback_archaeology.json (Agent 2-c, Arquivo.pt evidence)",
+  "research/ott_surface.json (Agent 2-d, dev.vhx.tv harvest)",
+  "research/sdk_methods.json (Agent 2-e, official SDKs)"
+ ],
+ "observation_sources": [
+  "obs://session-B/probe/vimeo.com/api/v3/me/preferences?fields=aab (internal JWT surface, 2026-12-06)"
+ ]
+}
