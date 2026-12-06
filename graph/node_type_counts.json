@@ -1,0 +1,45 @@
+{
+ "generated": "2026-12-06",
+ "nodes": {
+  "APISurface": 5,
+  "AuthScheme": 5,
+  "Endpoint": 597,
+  "ErrorCode": 36,
+  "HTTPParameter": 2644,
+  "HTTPRequestSpec": 572,
+  "HTTPResponseSpec": 1335,
+  "OAuthScope": 14,
+  "PayloadSchema": 245,
+  "RateLimitRule": 13,
+  "ResourceDomain": 104,
+  "SDKMethod": 30,
+  "SchemaField": 1314,
+  "WebhookEvent": 47,
+  "Workflow": 37
+ },
+ "edges": {
+  "EXPOSES": 104,
+  "GRANTS_SCOPE": 15,
+  "HAS_ENDPOINT": 835,
+  "HAS_PARAMETER": 2644,
+  "HAS_REQUEST_SCHEMA": 64,
+  "HAS_REQUEST_SPEC": 572,
+  "HAS_RESPONSE": 1335,
+  "HAS_SCHEMA_FIELD": 1314,
+  "MIRRORS": 85,
+  "PART_OF_WORKFLOW": 13,
+  "RATE_LIMITED_BY": 16,
+  "REFERS_TO_SCHEMA": 5,
+  "REPLACED_BY": 7,
+  "REQUIRES_AUTH": 587,
+  "REQUIRES_SCOPE": 886,
+  "RETURNS_ERROR": 408,
+  "RETURNS_SCHEMA": 1125,
+  "TRIGGERS_EVENT": 47,
+  "WRAPS_ENDPOINT": 18
+ },
+ "totals": {
+  "nodes": 6998,
+  "edges": 10080
+ }
+}

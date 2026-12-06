@@ -1,0 +1,14 @@
+{
+ "auth": {
+  "scheme": "HTTP Basic Auth — API key as the basic-auth username, empty password (curl: -u <api_key>:). All resources require authentication. API keys are created on the Platforms page of the Vimeo OTT CMS.",
+  "header": "Authorization: Basic <base64(api_key:)>",
+  "notes": "Docs host is dev.vhx.tv; the wire-level API endpoint base is https://api.vhx.tv (all curl examples target it). Two additional request headers documented for customer-context calls: 'VHX-Customer' (set to the logged-in customer href; avoids tying requests/rate limiting/analytics to the API-key creator) and 'VHX-Client-IP' (end-user IP for geo-blocking and analytics on backend calls).",
+  "source_url": "https://dev.vhx.tv/docs/api/#authentication"
+ },
+ "pagination_notes": "List endpoints are paginated via query params 'page' (integer, optional, default 1) and 'per_page' (integer, optional, default 50). Responses are HAL documents with _links (self/first/prev/next/last hrefs) plus 'count' and 'total'. Example: https://api.vhx.tv/customers?page=1&per_page=50. Query filtering via 'query=term' on list endpoints. Source: https://dev.vhx.tv/docs/api/",
+ "rate_limit_notes": "HTTP 429 Too Many Requests is returned on rate-limit violation (per the Errors table). One explicit endpoint-level limit is documented: POST /customers enforces a rate limit of 5 requests per second. Docs also warn that omitting the VHX-Customer header can lead to 'unintentional behavior (rate limiting...)'. No global numeric limit is published. Source: https://dev.vhx.tv/docs/api/",
+ "sections": ["Analytics", "Authorizations", "Browse", "Collections", "Comments", "Customers", "Live Events", "Products", "Videos"],
+ "endpoint_count": 37,
+ "webhooks": "27 topics catalogued in graph core_nodes.jsonl (WebhookEvent nodes, source: dev.vhx.tv/integrations/)",
+ "source": "https://dev.vhx.tv/docs/api/"
+}

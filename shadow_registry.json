@@ -1,0 +1,309 @@
+{
+ "generated": "2026-12-06",
+ "deprecated_from_spec": [
+  "endpoint:GET:/me/watched/videos"
+ ],
+ "changelog_deprecations": [
+  {
+   "subject": "Clip.review_link field / review_link request param",
+   "change": "renamed to review_page (review page link via review_page.link)",
+   "api_version": "3.3.6",
+   "source_url": "https://developer.vimeo.com/api/changelog"
+  },
+  {
+   "subject": "User.metadata.connections.activities",
+   "change": "deprecated and removed",
+   "api_version": "3.3.8",
+   "source_url": "https://developer.vimeo.com/api/changelog"
+  },
+  {
+   "subject": "User.upload_quota.quota.hd / .sd",
+   "change": "removed",
+   "api_version": "3.4",
+   "source_url": "https://developer.vimeo.com/api/changelog"
+  },
+  {
+   "subject": "Group representation",
+   "change": "removed from changelog record (3.4)",
+   "api_version": "3.4",
+   "source_url": "https://developer.vimeo.com/api/changelog"
+  },
+  {
+   "subject": "stats fields on Album/Category/Clip/Group representations",
+   "change": "deprecated; use connections total fields",
+   "api_version": "3.2",
+   "source_url": "https://developer.vimeo.com/api/changelog"
+  },
+  {
+   "subject": "Upload Attempt representation + link/redirect_url/type params on POST /me/videos",
+   "change": "removed",
+   "api_version": "3.4",
+   "source_url": "https://developer.vimeo.com/api/changelog"
+  },
+  {
+   "subject": "POST /me/videos and POST /users/{user_id}/videos (Clip representation + new params)",
+   "change": "re-added under 3.3.6",
+   "api_version": "3.3.6",
+   "source_url": "https://developer.vimeo.com/api/changelog"
+  },
+  {
+   "subject": "Video version URIs",
+   "change": "use version_id instead of upload_attempt_id",
+   "api_version": "3.4.10",
+   "source_url": "https://developer.vimeo.com/api/changelog"
+  },
+  {
+   "subject": "Many 204 empty responses",
+   "change": "changed to 200 + full representation (e.g. PATCH /channels/{channel_id})",
+   "api_version": "3.2",
+   "source_url": "https://developer.vimeo.com/api/changelog"
+  }
+ ],
+ "removed_evidence": [
+  {
+   "subject": "Clip.review_link field and review_link request parameter (PATCH /videos/{video_id}, POST /me/videos)",
+   "lifecycle_assessment": "RENAMED",
+   "dates": {
+    "announced": "2017-04-11",
+    "sunset": null
+   },
+   "evidence": [
+    "https://arquivo.pt/wayback/20251211125039id_/https://developer.vimeo.com/api/changelog",
+    "https://arquivo.pt/wayback/20200206170329id_/https://developer.vimeo.com/api/changelog"
+   ],
+   "confidence": 0.9,
+   "notes": "Archived changelog (embedded JSON, API v3.3.6): 'In the Clip representation, review_link is removed in favor of review_page. The review page link can still be retrieved through review_page.link.' The review_link request parameter was simultaneously removed from PATCH /videos/{video_id} and POST /me/videos. Same text present in snapshots from 2020 through 2025."
+  },
+  {
+   "subject": "User.metadata.connections.activities (+ .options, .uri)",
+   "lifecycle_assessment": "DEPRECATED",
+   "dates": {
+    "announced": "2017-06-02",
+    "sunset": null
+   },
+   "evidence": [
+    "https://arquivo.pt/wayback/20251211125039id_/https://developer.vimeo.com/api/changelog",
+    "https://arquivo.pt/wayback/20210706214624id_/https://developer.vimeo.com/api/changelog"
+   ],
+   "confidence": 0.85,
+   "notes": "Archived changelog v3.3.8 (release_date stated on page as 2017-06-02): 'Deprecated metadata.connections.activities in the User representation'; the version's 'removed' block additionally lists metadata.connections.activities, .options and .uri as removed from the User representation. Field does not exist in the current 3.4 spec."
+  },
+  {
+   "subject": "upload_link_secure field (Upload Attempt representation)",
+   "lifecycle_assessment": "REMOVED",
+   "dates": {
+    "announced": "2017-01-23",
+    "sunset": null
+   },
+   "evidence": [
+    "https://arquivo.pt/wayback/20251211125039id_/https://developer.vimeo.com/api/changelog"
+   ],
+   "confidence": 0.85,
+   "notes": "Archived changelog v3.3.3 (release_date 2017-01-23): upload_link_secure has been removed from the Upload Attempt representation. Not present in current 3.4 OpenAPI spec (which only documents upload (secure) link on ticket objects)."
+  },
+  {
+   "subject": "User.upload_quota.quota.hd and User.upload_quota.quota.sd; Group.privacy.forums",
+   "lifecycle_assessment": "REMOVED",
+   "dates": {
+    "announced": "2018-02-06",
+    "sunset": null
+   },
+   "evidence": [
+    "https://arquivo.pt/wayback/20251211125039id_/https://developer.vimeo.com/api/changelog",
+    "https://arquivo.pt/wayback/20200206170329id_/https://developer.vimeo.com/api/changelog"
+   ],
+   "confidence": 0.9,
+   "notes": "Archived changelog v3.4 (release_date 2018-02-06): User representation removed upload_quota.quota.hd and upload_quota.quota.sd; privacy.forums removed from the Group representation. Neither field appears in the current 3.4 OpenAPI spec."
+  },
+  {
+   "subject": "GET /ondemand/pages/{ondemand_id}/videos/{video_id} - 200 OK with 'On Demand Video' representation",
+   "lifecycle_assessment": "RENAMED",
+   "dates": {
+    "announced": "2018-02-06",
+    "sunset": null
+   },
+   "evidence": [
+    "https://arquivo.pt/wayback/20251211125039id_/https://developer.vimeo.com/api/changelog"
+   ],
+   "confidence": 0.85,
+   "notes": "Archived changelog v3.4: 'The Clip representation is the new default for On Demand videos'; the removed-resources block states GET on /ondemand/pages/{ondemand_id}/videos/{video_id} no longer returns the On Demand Video representation (replaced by Clip). Path still exists in the current spec but returns the standard Clip/video representation - a representation-level rename/merge."
+  },
+  {
+   "subject": "GET /users/{user_id}/uploads/{upload} - 204 No Content response",
+   "lifecycle_assessment": "REMOVED",
+   "dates": {
+    "announced": "2017-08-23",
+    "sunset": null
+   },
+   "evidence": [
+    "https://arquivo.pt/wayback/20251211125039id_/https://developer.vimeo.com/api/changelog"
+   ],
+   "confidence": 0.85,
+   "notes": "Archived changelog v3.3.11 (release_date 2017-08-23): GET requests on /users/{user_id}/uploads/{upload} no longer return 204 No Content (behavior removal on the upload-attempt surface). The path still exists in the current 3.4 spec (DELETE,GET only)."
+  },
+  {
+   "subject": "Video 'versions' resource URIs: upload_attempt_id -> version_id",
+   "lifecycle_assessment": "RENAMED",
+   "dates": {
+    "announced": "2023-10-26",
+    "sunset": null
+   },
+   "evidence": [
+    "https://arquivo.pt/wayback/20251211125039id_/https://developer.vimeo.com/api/changelog",
+    "https://arquivo.pt/wayback/20240519222314id_/https://developer.vimeo.com/api/changelog"
+   ],
+   "confidence": 0.85,
+   "notes": "Archived changelog v3.4.10 (release_date 2023-10-26): 'Version URIs now use the version_id rather than upload_attempt_id.' Affects the /videos/{video_id}/versions surface. This is the last structured changelog entry on the site; identical in the 2024-05 and 2025-12 archived copies and on the live site as of 2026-12-06."
+  },
+  {
+   "subject": "API Playground (developer.vimeo.com/api/playground/*)",
+   "lifecycle_assessment": "REMOVED",
+   "dates": {
+    "announced": null,
+    "sunset": null
+   },
+   "evidence": [
+    "https://arquivo.pt/wayback/20170927123510id_/https://developer.vimeo.com/api/endpoints",
+    "https://arquivo.pt/wayback/20170927170358/https://developer.vimeo.com/api/playground/categories",
+    "https://arquivo.pt/wayback/20200206170329id_/https://developer.vimeo.com/api/changelog",
+    "https://arquivo.pt/wayback/20251211125039id_/https://developer.vimeo.com/api/changelog"
+   ],
+   "confidence": 0.8,
+   "notes": "The 2017-09-27 archived developer-site reference index links a 'Playground' section and CDX records show interactive playground pages for categories/groups/channels/users/ondemand/tags (e.g. /api/playground/categories, /api/playground/groups). The word 'playground' appears 6 times in the 2017 snapshot and 0 times in the 2020-02-06, 2023, 2024 and 2025-12-11 archived copies of the developer site, and no Playground exists in the current site navigation (checked live 2026-12-06). Removal happened between 2017-09-27 and 2020-02-06 (exact date not stated on any fetched page, so dates left null; bounds come from snapshot timestamps)."
+  },
+  {
+   "subject": "Albums documentation surface (/api/endpoints/albums; 'Albums' group) -> 'Showcases'",
+   "lifecycle_assessment": "RENAMED",
+   "dates": {
+    "announced": null,
+    "sunset": null
+   },
+   "evidence": [
+    "https://arquivo.pt/wayback/20170927123740id_/https://developer.vimeo.com/api/endpoints/albums",
+    "https://arquivo.pt/wayback/20170927123510id_/https://developer.vimeo.com/api/endpoints",
+    "https://arquivo.pt/wayback/20200206170329id_/https://developer.vimeo.com/api/changelog"
+   ],
+   "confidence": 0.8,
+   "notes": "2017-09-27 archived reference index has an 'Albums' endpoint group at /api/endpoints/albums (page title 'Albums'). The 2020-02-06 archived developer site already shows 'Embedding showcases' in its oEmbed navigation, and the current reference groups (seen in the live 2026-12-06 reference nav and consistent with the 2024/2025 archived changelog nav) list a 'Showcases' group (custom-showcase-logos, custom-showcase-thumbnails, showcase-videos) with no 'Albums' group. The underlying API paths are unchanged (/me/albums, /users/{user_id}/albums/... still in the 3.4 spec) - i.e., a product/docs rename of Albums to Showcases, not an API path removal. No fetched page states the rename date, so dates are null."
+  },
+  {
+   "subject": "Old reference sections /api/endpoints/{albums,categories,channels,groups,likes,ondemand,portfolios,tags,users,videos}",
+   "lifecycle_assessment": "REMOVED",
+   "dates": {
+    "announced": null,
+    "sunset": null
+   },
+   "evidence": [
+    "https://arquivo.pt/wayback/20170927123510id_/https://developer.vimeo.com/api/endpoints",
+    "https://arquivo.pt/wayback/20170927124853id_/https://developer.vimeo.com/api/endpoints/categories",
+    "https://arquivo.pt/wayback/20170927125206id_/https://developer.vimeo.com/api/endpoints/groups"
+   ],
+   "confidence": 0.7,
+   "notes": "The 2017-09-27 archived developer site served a multi-page HTML reference under /api/endpoints/<group> (Albums, Authentication Extras, Categories, Channels, Groups, Likes, On Demand, Portfolios, Tags, Users, Videos). Arquivo.pt CDX records show the last captures of /api/endpoints/* pages on 2020-02-06/2020-02-12, and the 2020-02-12 capture of /api/endpoints/categories 301-redirects; the current developer site serves a single-page reference at /api/reference instead. The /api/endpoints/* URL surface no longer serves content - replaced by the /api/reference SPA. Exact cutover date not stated on fetched pages."
+  },
+  {
+   "subject": "Legacy Advanced API v2 documentation at developer.vimeo.com/api/v2/* (api.vimeo.com/api/v2/... endpoints)",
+   "lifecycle_assessment": "REMOVED",
+   "dates": {
+    "announced": null,
+    "sunset": null
+   },
+   "evidence": [
+    "https://arquivo.pt/wayback/20170927171121id_/https://developer.vimeo.com/api/v2/video/",
+    "https://arquivo.pt/wayback/20190128215957id_/https://developer.vimeo.com/api/v2/",
+    "https://arquivo.pt/wayback/cdx?url=developer.vimeo.com/api/*&output=json&collapse=urlkey&limit=3000"
+   ],
+   "confidence": 0.65,
+   "notes": "Arquivo.pt CDX shows the legacy Advanced API doc URLs (developer.vimeo.com/api/v2/, /api/v2/video/, /api/v2/channel/) captured 2014-11-26 through 2019-01-28 (29 captures of /api/v2/video/ in Jan 2019 alone, mostly tool-generated URLs like /api/v2/video/{id}.json with callbacks). The archived 2017-09-27 replay of /api/v2/video/ returns Vimeo's own 404 page (title 'VimeUhOh'), and the 2019-01-28 replay returns only an empty site shell - i.e., by 2017 the v2 docs were no longer served at these URLs. No mention of 'Advanced API' or api/v2 exists anywhere in the 2020-2025 archived changelog pages or on the live developer site (checked 2026-12-06). The legacy api.vimeo.com/api/v2/... API surface is gone from all current official documentation; exact shutdown date not stated on any fetched page."
+  },
+  {
+   "subject": "stats fields on Album, Category, Clip and Group representations (stats.videos, stats.channels, stats.groups, stats.users, stats.comments, stats.likes, ...) -> connections.total",
+   "lifecycle_assessment": "DEPRECATED",
+   "dates": {
+    "announced": null,
+    "sunset": null
+   },
+   "evidence": [
+    "https://arquivo.pt/wayback/20170927123327id_/https://developer.vimeo.com/api/changelog",
+    "https://arquivo.pt/wayback/20251211125039id_/https://developer.vimeo.com/api/changelog"
+   ],
+   "confidence": 0.75,
+   "notes": "Archived changelog v3.1/3.2 text: 'The stats fields have been deprecated on the Album, Category, Clip and Group representations. These stats can all be found now in those representations connections within the total field', followed by removal blocks for Category.stats.*, Group.stats.*, Channel.stats.* and Clip stats.comments/stats.likes. The page lists release_date '2014-01-01' for versions 3.0-3.3, which looks like a placeholder, so dates are left null rather than citing the placeholder. None of the stats fields exist in the current 3.4 OpenAPI spec."
+  },
+  {
+   "subject": "GET /me/feed and /users/{user_id}/feed - 200 OK with Clip representation",
+   "lifecycle_assessment": "REMOVED",
+   "dates": {
+    "announced": null,
+    "sunset": null
+   },
+   "evidence": [
+    "https://arquivo.pt/wayback/20170927123327id_/https://developer.vimeo.com/api/changelog",
+    "https://arquivo.pt/wayback/20251211125039id_/https://developer.vimeo.com/api/changelog"
+   ],
+   "confidence": 0.7,
+   "notes": "Archived changelog v3.1 removed-resources block: 'On /me/feed, GET requests no longer return a 200 OK with a Clip representation' (same for /users/{user_id}/feed) - the feed response behavior/representation was removed in the 3.x line. The /me/feed path still exists in the 3.4 spec but with different response semantics (activity list). Page lists placeholder release_date 2014-01-01 for v3.1, so no date is asserted."
+  }
+ ],
+ "legacy_surfaces": [
+  {
+   "subject": "Simple API v2 (e.g. vimeo.com/api/v2/album/{album_id}/videos.json, /api/v2/video/{video_id}.json)",
+   "status": "REMOVED (no longer maintained or supported)",
+   "replacement": "oEmbed for embeddable video metadata",
+   "source_url": "https://help.vimeo.com/hc/en-us/articles/12427942328209-Deprecated-APIs-libraries-and-upload-methods"
+  },
+  {
+   "subject": "Advanced API v2 (vimeo.com/api/rest/v2?method=METHOD)",
+   "status": "REMOVED (requests fail)",
+   "replacement": "current Vimeo API (api.vimeo.com)",
+   "source_url": "https://help.vimeo.com/hc/en-us/articles/12427942328209-Deprecated-APIs-libraries-and-upload-methods"
+  },
+  {
+   "subject": "RSS feeds",
+   "status": "discontinued (low usage); MRSS still available for Pro/Business/Premium/Enterprise",
+   "replacement": null,
+   "source_url": "https://help.vimeo.com/hc/en-us/articles/12427942328209-Deprecated-APIs-libraries-and-upload-methods"
+  },
+  {
+   "subject": "Resumable PUT 'streaming' upload (upload_link_secure)",
+   "status": "deprecated; available until API 3.4 release (early 2018)",
+   "replacement": "tus resumable upload",
+   "source_url": "https://help.vimeo.com/hc/en-us/articles/12427942328209-Deprecated-APIs-libraries-and-upload-methods"
+  },
+  {
+   "subject": "Creator Labs libraries (Unity SDK, A-Frame/WebVR, Max/MSP)",
+   "status": "not supported by developer support team",
+   "replacement": null,
+   "source_url": "https://github.com/vimeo/vimeo-unity-sdk"
+  },
+  {
+   "subject": "Ruby (vimeo.rb) and .NET (vimeo-dotnet) official SDKs",
+   "status": "removed from github.com/vimeo (404, verified 2026-12-06)",
+   "replacement": "official PHP/Python/Node.js SDKs",
+   "source_url": "https://github.com/vimeo"
+  },
+  {
+   "subject": "API Playground (developer.vimeo.com/api/playground/*)",
+   "status": "REMOVED (2017-2020, Arquivo.pt evidence)",
+   "replacement": null,
+   "source_url": "https://arquivo.pt"
+  }
+ ],
+ "shadow_unverified": [
+  "endpoint:LIVE:GET:/me/live_events",
+  "endpoint:LIVE:POST:/me/live_events",
+  "endpoint:LIVE:GET:/me/live_events/{live_event_id}",
+  "endpoint:LIVE:PATCH:/me/live_events/{live_event_id}",
+  "endpoint:LIVE:DELETE:/me/live_events/{live_event_id}",
+  "endpoint:LIVE:GET:/me/live_events/{live_event_id}/clip",
+  "finding:ai-api-shadow"
+ ],
+ "notes": [
+  "web.archive.org unreachable from the research environment on 2026-12-06; Wayback evidence gathered via Arquivo.pt (IIPC) instead (Agent 2-c).",
+  "The Categories API and Albums/Showcases remain present (GA) in the public OpenAPI spec as of 2026-12-06 — no sunset announcement found in the changelog.",
+  "The LIVE reference (embedded per-group OpenAPI 3.4.9; 441 operations across 26 groups) adds 202 operations missing from the archived spec: AI API (12), Live events (68), Lead Capture Forms (27), App Webhooks CRUD (5), Teams (8), Analytics, Payments, Person Profiles (9), Files, Search, Subscription Plans — all EXTRACTED with per-operation OAuth scopes.",
+  "The /me/* variants of live events remain INFERRED shadow candidates (the live reference documents the /users/{user_id}/* form; x-mill-path-aliases confirm path aliasing).",
+  "20 main-API app webhook event names are EXTRACTED from the live reference (hyphenated); classic dotted names (e.g. video.upload.complete) are no longer publicly documented, and the app-webhooks guide is login-gated.",
+  "Endpoint-specific action-limit categories are visible on the public rate-limiting guide, but detailed limits live in an internal (non-public) API reference."
+ ]
+}

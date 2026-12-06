@@ -1,0 +1,73 @@
+{
+ "generated": "2026-12-06",
+ "pipeline": "Vimeo API -> Graphifi knowledge graph (multi-agent orchestration)",
+ "phases": [
+  {
+   "phase": 1,
+   "name": "Source harvest (Agent 1)",
+   "status": "COMPLETE",
+   "artifacts": ["manifest_sources.json"],
+   "sources": 15,
+   "notes": "vimeo/openapi master api.yaml (181 paths), APIs.guru mirror, apis.io, 9 doc pages, 3 research subagents, 1 live observation"
+  },
+  {
+   "phase": 2,
+   "name": "Endpoint inventory (Agent 2)",
+   "status": "COMPLETE",
+   "artifacts": ["endpoint_inventory.json", "shadow_registry.json"],
+   "counts": {"spec_operations": 328, "registry_endpoints": 597, "domains": 104}
+  },
+  {
+   "phase": 3,
+   "name": "Wire specs (Agent 3)",
+   "status": "COMPLETE",
+   "artifacts": ["wire_specs/*.jsonl"],
+   "counts": {"groups": 34, "endpoints": 597},
+   "notes": "curl-ready wire records with headers, params, auth per endpoint"
+  },
+  {
+   "phase": 4,
+   "name": "Auth/security graph (Agent 4)",
+   "status": "COMPLETE",
+   "artifacts": ["auth_security_graph.jsonl"],
+   "counts": {"scopes": 14, "auth_schemes": 5, "rate_limit_rules": 13, "error_codes": 36}
+  },
+  {
+   "phase": 5,
+   "name": "Workflows/HATEOAS (Agent 5)",
+   "status": "COMPLETE",
+   "artifacts": ["workflows_and_hateoas.jsonl"],
+   "counts": {"workflows": 15, "bespoke_behaviors": 22, "webhook_events": 47}
+  },
+  {
+   "phase": 6,
+   "name": "Graph normalization (Agent 6)",
+   "status": "COMPLETE",
+   "artifacts": ["graph/*"],
+   "counts": {"nodes": 6998, "edges": 10080, "node_types": 15, "edge_types": 19},
+   "formats": {
+    "cypher": ["graphifi_cypher_part01.txt", "graphifi_cypher_part02.txt", "graphifi_cypher_part03.txt", "graphifi_cypher_part04.txt", "graphifi_cypher_part05.txt", "graphifi_cypher_part06.txt", "graphifi_cypher_part07.txt", "graphifi_cypher_part08.txt"],
+    "graphml": "graph/graphifi.graphml",
+    "jsonl": ["graphifi_nodes_part01.txt", "graphifi_nodes_part02.txt", "graphifi_nodes_part03.txt", "graphifi_nodes_part04.txt", "graphifi_edges_part01.txt", "graphifi_edges_part02.txt", "graphifi_edges_part03.txt", "graphifi_edges_part04.txt"]
+   }
+  },
+  {
+   "phase": 7,
+   "name": "Adversarial QA (Agent 7)",
+   "status": "COMPLETE",
+   "artifacts": ["qa_audit_report.md", "qa_failures.json"],
+   "verdict": "32/32 adversarial checks passed (qa_audit_report.md)"
+  }
+ ],
+ "graph_totals": {
+  "nodes": 6998,
+  "edges": 10080,
+  "node_types": 15,
+  "edge_types": 20,
+  "endpoints": 597
+ },
+ "delivery": {
+  "github_repo": "vimeo-api-knowledge-graph",
+  "note": "GitHub repo carries all metadata, wire index (every endpoint + curl), core nodes, research evidence and tools. Full-fidelity bulk formats (JSONL chunks, Cypher parts, GraphML) live in the release artifact / regenerate via tools/rebuild + the documented pipeline."
+ }
+}

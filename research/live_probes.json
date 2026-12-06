@@ -1,0 +1,46 @@
+{
+  "generated": "2026-12-06",
+  "note": "Live unauthenticated wire probes run against the real surfaces during harvest (curl, no credentials used or stored). These observations back several EXTRACTED bespoke behaviors and the GET / index endpoint.",
+  "probes": [
+    {
+      "probe": "GET https://api.vimeo.com/",
+      "when": "2026-12-06T19:02:01Z",
+      "result": "401",
+      "wire_observations": {
+        "content_type": "application/vnd.vimeo.error+json",
+        "www_authenticate": "Bearer error=\"invalid_token\"",
+        "operation_id_header": "vimeo-php-operationid: get_endpoints",
+        "controller_header": "vimeo-php-controller: Vimeo.Controller.Api.Resources.SpecificationController",
+        "server": "cloudflare (cf-ray HKG; __cf_bm cookie set)",
+        "other_headers": ["x-edge-version", "x-backend: api", "request-hash"],
+        "body": {"error": "Something strange occurred. Please get in touch with the app's creator.", "link": null, "developer_message": "The app didn't receive the user's credentials.", "error_code": 8003}
+      },
+      "conclusions": ["GET / is an undocumented index endpoint (operation id get_endpoints; returns the endpoint listing / full OpenAPI spec per the live reference)", "vendor error media type on errors", "response headers leak server-side operation IDs"]
+    },
+    {
+      "probe": "GET https://api.vimeo.com/ with Accept: application/vnd.vimeo.*+json;version=3.4",
+      "when": "2026-12-06",
+      "result": "401 (error 8003, same shape)",
+      "wire_observations": {"accept_versioning_accepted": "request accepted; versioning header does not bypass auth"}
+    },
+    {
+      "probe": "GET https://vimeo.com/api/oembed.json?url=https://vimeo.com/76979871 (oEmbed, public)",
+      "when": "2026-12-06",
+      "result": "200 (no auth)",
+      "wire_observations": {
+        "body_fields_observed": ["type", "version", "provider_name", "provider_url", "title", "author_name", "author_url", "is_plus", "account_type", "html"],
+        "note": "confirms oEmbed needs no API token; account_type/is_plus are Vimeo extensions"
+      }
+    },
+    {
+      "probe": "GET https://vimeo.com/api/v3/me/preferences (internal web surface, unauthenticated)",
+      "when": "2026-12-06",
+      "result": "401",
+      "wire_observations": {
+        "body": {"error": "Something strange occurred. Please get in touch with the app's creator.", "link": null, "developer_message": "The app didn't receive the user's credentials.", "error_code": 8003},
+        "conclusion": "identical 8003 error body as api.vimeo.com — the internal /api/v3/* surface shares the public API backend (MIRRORS evidence; see bespoke:internal-mirrors-backend)"
+      }
+    }
+  ],
+  "credential_policy": "No credentials, JWTs, or cookies were used in these probes and none are stored in this artifact set."
+}
