@@ -1,0 +1,59 @@
+{
+  "generated": "2026-12-06",
+  "sdks": [
+    {
+      "language": "python",
+      "repo_url": "https://github.com/vimeo/vimeo.py",
+      "package": "PyVimeo (pip install PyVimeo; import vimeo)",
+      "main_file": "vimeo/client.py",
+      "methods": [
+        {"name": "get", "wraps_hint": "Generic GET against any Vimeo API endpoint (bearer token + Accept vnd.vimeo 3.4 headers; relative paths get https://api.vimeo.com prepended) — provided via __getattr__ over HTTP_METHODS"},
+        {"name": "post", "wraps_hint": "Generic POST against any Vimeo API endpoint (JSON-encodes dict/list bodies)"},
+        {"name": "put", "wraps_hint": "Generic PUT against any Vimeo API endpoint (e.g. binary PUT to picture/texttrack upload links)"},
+        {"name": "patch", "wraps_hint": "Generic PATCH against any Vimeo API endpoint (partial edits, e.g. activating a picture)"},
+        {"name": "delete", "wraps_hint": "Generic DELETE against any Vimeo API endpoint"},
+        {"name": "head", "wraps_hint": "Generic HEAD against any Vimeo API endpoint"},
+        {"name": "options", "wraps_hint": "Generic OPTIONS against any Vimeo API endpoint"},
+        {"name": "call_grant", "wraps_hint": "POST to an OAuth2 grant endpoint with Basic app credentials; shared helper used by load_client_credentials and exchange_code (vimeo/auth/base.py)"},
+        {"name": "load_client_credentials", "wraps_hint": "OAuth2 client-credentials grant: POST /oauth/authorize/client with grant_type=client_credentials (+scope); stores the returned access_token (vimeo/auth/client_credentials.py)"},
+        {"name": "auth_url", "wraps_hint": "Builds the GET /oauth/authorize URL (response_type=code, client_id, scope, redirect_uri, state) that starts the authorization-code flow; URL construction only, no HTTP call (vimeo/auth/authorization_code.py)"},
+        {"name": "exchange_code", "wraps_hint": "OAuth2 authorization-code exchange: POST /oauth/access_token with grant_type=authorization_code; returns token, user, scope"},
+        {"name": "upload", "wraps_hint": "Video upload workflow: POST /me/videos with upload.approach=tus + file size, then resumable tus upload to the returned upload_link (files.tus.vimeo.com via tuspy); returns video URI (vimeo/upload.py, UploadVideoMixin)"},
+        {"name": "replace", "wraps_hint": "Replace a video's source file: POST {video_uri}/versions (upload.approach=tus, file_name), then tus upload; returns video URI"},
+        {"name": "upload_picture", "wraps_hint": "Picture upload workflow for a video/user object: GET target object, POST to its pictures collection URI, PUT binary file to picture link, optional PATCH {picture_uri} to activate (vimeo/upload.py, UploadPictureMixin)"},
+        {"name": "upload_texttrack", "wraps_hint": "Texttrack upload workflow: POST {video_uri}/texttracks with type/language/name, then PUT the file to the returned link (vimeo/upload.py, UploadTexttrackMixin)"}
+      ]
+    },
+    {
+      "language": "php",
+      "repo_url": "https://github.com/vimeo/vimeo.php",
+      "package": "vimeo/vimeo-api (composer require vimeo/vimeo-api)",
+      "main_file": "src/Vimeo/Vimeo.php",
+      "methods": [
+        {"name": "request", "wraps_hint": "Generic request to any Vimeo API endpoint (GET/HEAD/POST/PATCH/PUT/DELETE via cURL); auto bearer/basic auth, JSON or form body; returns status/body/headers array"},
+        {"name": "accessToken", "wraps_hint": "OAuth2 authorization-code exchange: POST /oauth/access_token with grant_type=authorization_code, code, redirect_uri (form-encoded)"},
+        {"name": "clientCredentials", "wraps_hint": "OAuth2 client-credentials grant: POST /oauth/authorize/client with grant_type=client_credentials and scope; token stored on the client"},
+        {"name": "buildAuthorizationEndpoint", "wraps_hint": "Builds https://api.vimeo.com/oauth/authorize?response_type=code&client_id=... URL (scope, state, redirect_uri); URL construction only, no HTTP call"},
+        {"name": "upload", "wraps_hint": "Video upload workflow: POST /me/videos?fields=uri,upload with upload.approach=tus + size, then chunked tus upload via Vimeo\\Upload\\TusClient with retry/exponential backoff; returns video URI"},
+        {"name": "replace", "wraps_hint": "Replace video source: POST {video_uri}/versions?fields=upload (upload.approach=tus, file_name), then tus upload; returns video URI"},
+        {"name": "uploadImage", "wraps_hint": "Image upload workflow: POST pictures_uri to create a picture, PUT the image binary to the returned link, optional PATCH {picture_uri} to activate (per developer.vimeo.com/api/upload/pictures)"},
+        {"name": "uploadTexttrack", "wraps_hint": "Texttrack upload workflow: POST texttracks_uri with type/language/name, then PUT the file to the returned link (per developer.vimeo.com/api/upload/texttracks)"}
+      ]
+    },
+    {
+      "language": "javascript (node.js)",
+      "repo_url": "https://github.com/vimeo/vimeo.js",
+      "package": "@vimeo/vimeo (npm install @vimeo/vimeo)",
+      "main_file": "lib/vimeo.js",
+      "methods": [
+        {"name": "request", "wraps_hint": "Generic API call to any endpoint/method (string path defaults to GET on api.vimeo.com); callback or Promise; injects bearer/basic auth, JSON/form encoding"},
+        {"name": "accessToken", "wraps_hint": "OAuth2 authorization-code exchange: POST /oauth/access_token with grant_type=authorization_code, code, redirect_uri (form-encoded)"},
+        {"name": "buildAuthorizationEndpoint", "wraps_hint": "Builds the /oauth/authorize URL (response_type=code, client_id, scope, state) that begins the authorization flow; URL construction only, no HTTP call"},
+        {"name": "generateClientCredentials", "wraps_hint": "OAuth2 client-credentials grant: POST /oauth/authorize/client with grant_type=client_credentials and scope"},
+        {"name": "upload", "wraps_hint": "Video upload workflow: POST /me/videos?fields=uri,name,upload with upload.approach=tus + size, then resumable tus upload via tus-js-client (progress callbacks or Promise); returns video URI"},
+        {"name": "replace", "wraps_hint": "Replace video source: POST {videoUri}/versions?fields=upload (upload.approach=tus, file_name), then tus upload via tus-js-client"}
+      ]
+    }
+  ],
+  "notes": "Repos verified 2026-12-06. SKIPPED (404): https://github.com/vimeo/vimeo.rb (Ruby) and https://github.com/vimeo/vimeo-dotnet (.NET) both return 404 — confirmed via GitHub API ('Not Found') and raw.githubusercontent.com (master and main branches); no official Ruby/.NET API-client repos under those names exist in the vimeo org anymore (org listing shows vimeo.php, vimeo.py, vimeo.js plus player SDKs like VimeoNetworking/VIMNetworking/vimeo-unity-sdk, which are player/Unity SDKs, not API clients, so not cataloged). Sourcing: shallow git clones of the 3 live repos (vimeo.py @ master, vimeo.php @ master, vimeo.js @ master; ~1 content fetch per SDK for all files, well under the 12-fetch budget for listing+file, plus ~11 lightweight verification/API/404-check requests). Python main_file is vimeo/client.py (class VimeoClient), but named API-wrapping helpers are composed in via mixins and actually live in vimeo/upload.py (upload, replace, upload_picture, upload_texttrack) and vimeo/auth/base.py + vimeo/auth/client_credentials.py + vimeo/auth/authorization_code.py (call_grant, load_client_credentials, auth_url, exchange_code); generic verbs get/post/put/patch/delete/head/options are synthesized by VimeoClient.__getattr__ from the HTTP_METHODS set (each counted once). Excluded as non-API-wrapping utilities seen in source: Python apply_chunk_size_rules (chunk-size math); PHP getToken, setToken, getCURLOptions, setCURLOptions, setProxy, parse_headers; PHP Vimeo\\Upload\\TusClient::upload (internal tus HEAD+PATCH loop against files.tus.vimeo.com link used by upload/replace); Node setAccessToken. Node's index.js re-exports lib/vimeo.js (module.exports.request_defaults, Vimeo, authEndpoints)."
+}
